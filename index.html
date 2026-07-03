@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SaNDi - домашній текстиль: рушники, постільна білизна, пледи, ковдри, подушки та подарункові набори.">
+  <title>SaNDi | Домашній текстиль</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-button menu-toggle" type="button" aria-label="Відкрити розділи">☰</button>
+    <a class="brand" href="#home" aria-label="SaNDi головна">
+      <span class="brand-mark">S</span>
+      <span>
+        <strong>SaNDi</strong>
+        <small>домашній текстиль</small>
+      </span>
+    </a>
+
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Пошук товару" autocomplete="off">
+      <button type="submit">Знайти</button>
+    </form>
+
+    <nav class="header-actions" aria-label="Швидкі дії">
+      <button class="text-button" type="button" id="customerAuthBtn">Увійти</button>
+      <button class="text-button" type="button" data-open="wishlist">Бажані <span id="wishCount">0</span></button>
+      <button class="text-button" type="button" data-open="cart">Кошик <span id="cartCount">0</span></button>
+      <button class="admin-link" type="button" id="adminEnterBtn">Вхід для працівників</button>
+    </nav>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <strong>Розділи</strong>
+      <button class="icon-button" type="button" id="closeSidebar" aria-label="Закрити розділи">×</button>
+    </div>
+    <button class="category-link active" type="button" data-category="all">Усі товари</button>
+    <div id="categoryList"></div>
+  </aside>
+
+  <main class="layout">
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Лаванда, золото і затишок для дому</p>
+        <h1>SaNDi</h1>
+        <p>Каталог домашнього текстилю з кошиком, бажаними товарами, оформленням замовлення та робочою кімнатою для працівників.</p>
+        <div class="hero-actions">
+          <button class="primary" type="button" id="showCatalogBtn">Переглянути товари</button>
+          <button class="secondary" type="button" data-open="cart">Відкрити кошик</button>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="Коротка інформація">
+        <div>
+          <span id="totalProducts">0</span>
+          <small>товарів у каталозі</small>
+        </div>
+        <div>
+          <span>19</span>
+          <small>розділів</small>
+        </div>
+        <div>
+          <span>UAH</span>
+          <small>ціни в гривнях</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Фільтри каталогу">
+      <div>
+        <p class="eyebrow">Каталог</p>
+        <h2 id="catalogTitle">Усі товари</h2>
+      </div>
+      <div class="sort-box">
+        <label for="sortSelect">Сортування</label>
+        <select id="sortSelect">
+          <option value="default">За замовчуванням</option>
+          <option value="priceAsc">Спочатку дешевші</option>
+          <option value="priceDesc">Спочатку дорожчі</option>
+          <option value="nameAsc">За назвою</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalogGrid" aria-live="polite"></section>
+  </main>
+
+  <div class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2>Кошик</h2>
+        <button class="icon-button close-drawer" type="button" aria-label="Закрити">×</button>
+      </div>
+      <div id="cartItems" class="drawer-list"></div>
+      <div class="drawer-total">
+        <span>Разом</span>
+        <strong id="cartTotal">0 грн</strong>
+      </div>
+
+      <form class="checkout" id="checkoutForm">
+        <div class="account-box" id="checkoutAccountBox">
+          <span>Покупець</span>
+          <strong id="checkoutAccountName">Не увійшли</strong>
+          <button class="small-button" type="button" id="checkoutLoginBtn">Увійти через пошту</button>
+        </div>
+
+        <div class="payment-box">
+          <h3>Оплата</h3>
+          <p>Після оплати прикріпіть фото квитанції. Без фото замовлення не відправиться.</p>
+          <div class="pay-card">
+            <span>Картка для оплати</span>
+            <strong>0000 0000 0000 0000</strong>
+            <small>Замініть цей номер на свою картку в файлі index.html.</small>
+          </div>
+        </div>
+
+        <h3>Оформлення замовлення</h3>
+        <label>Ім'я та прізвище<input name="customerName" required></label>
+        <label>Телефон<input name="phone" type="tel" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Адреса доставки<textarea name="address" rows="3" required></textarea></label>
+        <label>Фото квитанції<input name="receipt" type="file" accept="image/*" required></label>
+        <p class="form-note">Замовлення можна скасувати, поки воно не відправлене.</p>
+        <button class="primary full" type="submit">Надіслати замовлення</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="drawer" id="wishlistDrawer" aria-hidden="true">
+    <div class="drawer-panel compact">
+      <div class="drawer-head">
+        <h2>Бажані товари</h2>
+        <button class="icon-button close-drawer" type="button" aria-label="Закрити">×</button>
+      </div>
+      <div id="wishlistItems" class="drawer-list"></div>
+    </div>
+  </div>
+
+  <section class="orders-strip" id="clientOrdersWrap" hidden>
+    <div class="orders-head">
+      <div>
+        <p class="eyebrow">Ваші замовлення</p>
+        <h2>Статус і скасування</h2>
+      </div>
+      <button class="secondary" type="button" id="clearCompletedBtn" hidden>Прибрати завершені</button>
+    </div>
+    <div id="clientOrders" class="order-list"></div>
+  </section>
+
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <form class="modal-card" id="loginForm">
+      <button class="icon-button modal-close" type="button" aria-label="Закрити">×</button>
+      <h2>Вхід для працівників</h2>
+      <p>Введіть робочий код, щоб перейти до кімнати замовлень.</p>
+      <label>Код доступу<input id="adminCode" type="password" required></label>
+      <button class="primary full" type="submit">Увійти</button>
+    </form>
+  </div>
+
+  <div class="modal" id="customerAuthModal" aria-hidden="true">
+    <form class="modal-card auth-card" id="customerAuthForm">
+      <button class="icon-button customer-auth-close" type="button" aria-label="Закрити">×</button>
+      <h2>Вхід покупця</h2>
+      <p class="form-note">Оберіть спосіб входу, щоб оформити замовлення.</p>
+      <label>Email<input id="customerEmail" type="email" placeholder="name@example.com" required></label>
+      <div class="auth-options">
+        <button class="auth-button" type="submit" data-provider="Gmail">
+          <span class="auth-mark gmail-mark">G</span>
+          Gmail
+        </button>
+        <button class="auth-button" type="submit" data-provider="Apple ID">
+          <span class="auth-mark apple-mark"></span>
+          Apple ID
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal" id="receiptModal" aria-hidden="true">
+    <div class="modal-card receipt-card">
+      <button class="icon-button" id="receiptClose" type="button" aria-label="Закрити">×</button>
+      <h2>Фото квитанції</h2>
+      <p id="receiptCaption" class="form-note"></p>
+      <img id="receiptImage" class="receipt-image" alt="Фото квитанції">
+    </div>
+  </div>
+
+  <div class="modal" id="productModal" aria-hidden="true">
+    <form class="modal-card product-editor" id="productForm">
+      <button class="icon-button product-modal-close" type="button" aria-label="Закрити">×</button>
+      <h2>Новий товар</h2>
+      <label>Фото товару<input id="productImage" name="image" type="file" accept="image/*" required></label>
+      <img id="productImagePreview" class="product-preview" alt="Попередній перегляд товару" hidden>
+      <label>Назва товару<input id="productName" name="name" required></label>
+      <label>Опис товару<textarea id="productDescription" name="description" rows="2" required></textarea></label>
+      <label>Ціна, грн<input id="productPrice" name="price" type="number" min="0" step="1" required></label>
+      <label>Тип товару
+        <select id="productType" name="type"></select>
+      </label>
+      <label>Розміри
+        <select id="productSizePreset" name="sizePreset"></select>
+      </label>
+      <label id="customSizesWrap" hidden>Свої розміри<textarea id="customSizes" name="customSizes" rows="2" placeholder="Наприклад: 50x90, 70x140"></textarea></label>
+      <div class="color-builder">
+        <label>Колір<input id="colorNameInput" type="text" placeholder="Наприклад: молочний"></label>
+        <label>Палітра<input id="colorPickerInput" type="color" value="#d9c6ea"></label>
+        <button class="secondary" type="button" id="addColorBtn">Додати колір</button>
+      </div>
+      <div class="color-list" id="productColorList"></div>
+      <button class="primary full" type="submit">Опублікувати</button>
+    </form>
+  </div>
+
+  <div class="modal" id="publishSectionModal" aria-hidden="true">
+    <form class="modal-card" id="publishSectionForm">
+      <button class="icon-button publish-modal-close" type="button" aria-label="Закрити">×</button>
+      <h2>Куди додати товар?</h2>
+      <label>Розділ каталогу
+        <select id="publishCategory" required></select>
+      </label>
+      <button class="primary full" type="submit">Додати в розділ</button>
+    </form>
+  </div>
+
+  <section class="admin-room" id="adminRoom" hidden>
+    <div class="admin-top">
+      <div>
+        <p class="eyebrow">SaNDi</p>
+        <h2>Кімната працівників</h2>
+      </div>
+      <div class="admin-actions">
+        <button class="add-product-btn" type="button" id="openProductFormBtn" aria-label="Додати товар">+</button>
+        <button class="secondary" type="button" id="exitAdminBtn">Вийти</button>
+      </div>
+    </div>
+    <div class="admin-filters">
+      <input id="adminSearch" type="search" placeholder="Пошук за номером, іменем, телефоном">
+      <select id="statusFilter">
+        <option value="all">Усі статуси</option>
+        <option value="Нове">Нове</option>
+        <option value="Збирається">Збирається</option>
+        <option value="Відправлено">Відправлено</option>
+        <option value="Доставлено">Доставлено</option>
+        <option value="Скасовано">Скасовано</option>
+      </select>
+    </div>
+    <section class="admin-products-panel">
+      <div class="admin-section-head">
+        <div>
+          <p class="eyebrow">Каталог</p>
+          <h3>Товари на сайті</h3>
+        </div>
+        <button class="secondary" type="button" id="openProductFormBtnAlt">Додати товар</button>
+      </div>
+      <div id="adminProducts" class="admin-products"></div>
+    </section>
+    <div id="adminOrders" class="admin-orders"></div>
+  </section>
+
+  <template id="emptyTemplate">
+    <div class="empty-state">
+      <strong>Тут поки порожньо</strong>
+      <p>Додайте товар або змініть пошук.</p>
+    </div>
+  </template>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
